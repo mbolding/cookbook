@@ -1,0 +1,9 @@
+# Not part of the website. Cloudflare refuses any single file over 25 MiB, which the
+# git history passes. Wrangler reads this file, not .wranglerignore.
+.git
+.gitignore
+.assetsignore
+.wrangler
+.DS_Store
+wrangler.jsonc
+*.py

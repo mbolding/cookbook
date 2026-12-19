@@ -1,6 +1,0 @@
-.git
-.git/
-.gitignore
-*.py
-*.pack
-.DS_Store

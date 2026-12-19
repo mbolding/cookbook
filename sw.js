@@ -1,7 +1,8 @@
-const CACHE_NAME = 'cookbook-v1';
+// Works offline, but always asks the site first, so an update shows on the next visit.
+// The saved copy is only used when there's no connection.
+const CACHE_NAME = 'cookbook-v2';
 const ASSETS = [
   '/',
-  '/index.html',
   '/assets/css/style.css',
   '/assets/js/theme.js',
   '/assets/js/filter.js',
@@ -9,47 +10,43 @@ const ASSETS = [
   '/manifest.json'
 ];
 
-// Dynamically cache all recipe pages
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      // Pre-cache core assets
-      cache.addAll(ASSETS);
-      
-      // Fetch the recipe list from the directory or assume they follow the pattern
-      // In a real build, we'd list them, but for now, we'll cache them as they're visited
-      // or we can pre-cache some if we know them.
-      return self.skipWaiting();
-    })
-  );
+  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
 });
 
+// Throw away what older versions saved, then take over any open pages.
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys()
+      .then((names) => Promise.all(names
+        .filter((name) => name.startsWith('cookbook-') && name !== CACHE_NAME)
+        .map((name) => caches.delete(name))))
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
+    fetch(request).then((response) => {
+      // Save recipes and their photos as they are visited, and keep the core files fresh.
+      if (response.ok && !response.redirected) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
       }
-
-      return fetch(event.request).then((response) => {
-        // Cache new recipes as they are visited
-        if (event.request.url.includes('/recipes/')) {
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-        }
-        return response;
-      });
-    }).catch(() => {
-      // Fallback for offline if not in cache (e.g., return index.html)
-      if (event.request.mode === 'navigate') {
-        return caches.match('/index.html');
-      }
-    })
+      return response;
+    }).catch(() => savedCopy(request))
   );
 });
+
+// The site serves /recipes/x.html as /recipes/x, so a link to one finds a copy of the other.
+async function savedCopy(request) {
+  const url = new URL(request.url);
+  const cache = await caches.open(CACHE_NAME);
+  const found = await cache.match(request)
+    || await cache.match(url.pathname.replace(/(index)?\.html$/, ''))
+    || (request.mode === 'navigate' && await cache.match('/'));
+  return found || Response.error();
+}

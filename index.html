@@ -5,18 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A curated collection of handmade recipes — from quick weeknight dinners to weekend baking projects.">
   <meta name="theme-color" content="#d4802e">
-  <title>The Static Cookbook</title>
+  <title>The Hearth &amp; Harvest</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/theme.js"></script>
 </head>
 <body>
   <header>
-    <h1>The Static Cookbook</h1>
+    <h1>The Hearth &amp; Harvest</h1>
     <p>A curated collection of handmade recipes, lovingly added by hand.</p>
   </header>
 
   <main>
+    <!-- Search by name or ingredient -->
+    <div class="search" role="search">
+      <input type="search" id="recipe-search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients" autocomplete="off" enterkeyhint="search">
+    </div>
+
     <!-- Category Filter Bar -->
     <nav class="filter-bar" id="filter-bar" aria-label="Recipe categories">
       <button class="filter-btn active" data-filter="all">All</button>
@@ -36,15 +41,15 @@
     </nav>
 
     <!-- Recipe count indicator -->
-    <p class="recipe-count" id="recipe-count">Showing all <strong>58</strong> recipes</p>
+    <p class="recipe-count" id="recipe-count" aria-live="polite">Showing all <strong>70</strong> recipes</p>
 
     <div class="recipe-grid" id="recipe-grid">
 
       <!-- ===================== BREAKFAST ===================== -->
 
       <!-- Omelette -->
-      <article class="recipe-card" id="card-omelette" data-category="breakfast">
-        <img src="assets/images/recipes/omelette.jpg" alt="Simple Omelette" class="recipe-card-image">
+      <article class="recipe-card" id="card-omelette" data-category="breakfast" data-ingredients="large eggs milk butter grated cheese salt and black pepper to taste chopped chives or parsley optional">
+        <img src="assets/images/recipes/card/omelette.webp" alt="Simple Omelette" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
                         <div class="recipe-card-content">
           <h2>Simple Omelette</h2>
           <p>Fluffy and classic breakfast omelette, ready in minutes.</p>
@@ -53,8 +58,8 @@
       </article>
 
       <!-- Avocado Toast -->
-      <article class="recipe-card" id="card-avocado-toast" data-category="breakfast">
-        <img src="assets/images/recipes/avocado-toast.jpg" alt="Avocado Toast" class="recipe-card-image">
+      <article class="recipe-card" id="card-avocado-toast" data-category="breakfast" data-ingredients="slice sourdough bread ripe avocado lemon juice pinch of red pepper flakes salt and black pepper to taste optional poached egg">
+        <img src="assets/images/recipes/card/avocado-toast.webp" alt="Avocado Toast" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Avocado Toast</h2>
@@ -64,8 +69,8 @@
       </article>
 
       <!-- Fluffy Pancakes -->
-      <article class="recipe-card" id="card-pancakes" data-category="breakfast">
-        <img src="assets/images/recipes/pancakes.jpg" alt="Fluffy Pancakes" class="recipe-card-image">
+      <article class="recipe-card" id="card-pancakes" data-category="breakfast" data-ingredients="all-purpose flour sugar baking powder baking soda salt buttermilk large egg melted butter plus more for cooking vanilla extract maple syrup to serve">
+        <img src="assets/images/recipes/card/pancakes.webp" alt="Fluffy Pancakes" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Fluffy Pancakes</h2>
@@ -75,8 +80,8 @@
       </article>
 
       <!-- Shakshuka -->
-      <article class="recipe-card" id="card-shakshuka" data-category="breakfast">
-        <img src="assets/images/recipes/shakshuka.jpg" alt="Shakshuka" class="recipe-card-image">
+      <article class="recipe-card" id="card-shakshuka" data-category="breakfast" data-ingredients="olive oil onion diced red bell pepper diced cloves garlic minced cumin smoked paprika chili flakes can crushed tomatoes tomato paste salt and pepper to taste large eggs fresh cilantro or parsley chopped crumbled feta cheese optional crusty bread for serving">
+        <img src="assets/images/recipes/card/shakshuka.webp" alt="Shakshuka" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Shakshuka</h2>
@@ -86,8 +91,8 @@
       </article>
 
       <!-- French Crêpes -->
-      <article class="recipe-card" id="card-crepes" data-category="breakfast">
-        <img src="assets/images/recipes/crepes.jpg" alt="French Crêpes" class="recipe-card-image">
+      <article class="recipe-card" id="card-crepes" data-category="breakfast" data-ingredients="all-purpose flour large eggs whole milk melted butter plus extra for the pan sugar omit for savory vanilla extract omit for savory pinch of salt serving ideas nutella sliced strawberries whipped cream or ham gruyère and a fried egg">
+        <img src="assets/images/recipes/card/crepes.webp" alt="French Crêpes" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>French Crêpes</h2>
@@ -96,11 +101,23 @@
         </div>
       </article>
 
+      <!-- Smoked Salmon Bagel -->
+      <article class="recipe-card" id="card-salmon-bagel" data-category="breakfast" data-ingredients="everything bagel halved cream cheese smoked salmon red onion thinly sliced capers drained fresh dill and a squeeze of lemon black pepper to taste">
+        <div class="recipe-card-emoji-container">
+          <span class="card-emoji">🥯</span>
+        </div>
+        <div class="recipe-card-content">
+          <h2>Smoked Salmon Bagel</h2>
+          <p>A toasted bagel with cream cheese, smoked salmon, red onion, and salty capers.</p>
+          <a href="recipes/salmon-bagel.html">View Recipe &rarr;</a>
+        </div>
+      </article>
+
       <!-- ===================== PASTA & NOODLES ===================== -->
 
       <!-- Garlic Pasta -->
-      <article class="recipe-card" id="card-garlic-pasta" data-category="pasta">
-        <img src="assets/images/recipes/garlic-pasta.jpg" alt="Simple Garlic Pasta" class="recipe-card-image">
+      <article class="recipe-card" id="card-garlic-pasta" data-category="pasta" data-ingredients="spaghetti cloves garlic thinly sliced extra virgin olive oil red pepper flakes fresh parsley chopped salt and black pepper to taste grated parmesan cheese optional">
+        <img src="assets/images/recipes/card/garlic-pasta.webp" alt="Simple Garlic Pasta" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Simple Garlic Pasta</h2>
@@ -110,8 +127,8 @@
       </article>
 
       <!-- Shrimp Scampi -->
-      <article class="recipe-card" id="card-shrimp-scampi" data-category="pasta">
-        <img src="assets/images/recipes/shrimp-scampi.jpg" alt="Shrimp Scampi" class="recipe-card-image">
+      <article class="recipe-card" id="card-shrimp-scampi" data-category="pasta" data-ingredients="linguine large shrimp peeled and deveined butter olive oil cloves garlic minced dry white wine red pepper flakes juice of lemon fresh parsley chopped salt and black pepper to taste grated parmesan to serve">
+        <img src="assets/images/recipes/card/shrimp-scampi.webp" alt="Shrimp Scampi" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Shrimp Scampi</h2>
@@ -121,8 +138,8 @@
       </article>
 
       <!-- Pad Thai -->
-      <article class="recipe-card" id="card-pad-thai" data-category="pasta">
-        <img src="assets/images/recipes/pad-thai.jpg" alt="Pad Thai" class="recipe-card-image">
+      <article class="recipe-card" id="card-pad-thai" data-category="pasta" data-ingredients="flat rice noodles shrimp peeled or firm tofu for vegetarian eggs bean sprouts spring onions sliced vegetable oil cloves garlic minced fish sauce tamarind paste soy sauce sugar roasted peanuts crushed lime cut into wedges dried chili flakes to taste">
+        <img src="assets/images/recipes/card/pad-thai.webp" alt="Pad Thai" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Pad Thai</h2>
@@ -132,8 +149,8 @@
       </article>
 
       <!-- Basil Pesto Pasta -->
-      <article class="recipe-card" id="card-pesto-pasta" data-category="pasta">
-        <img src="assets/images/recipes/pesto-pasta.jpg" alt="Basil Pesto Pasta" class="recipe-card-image">
+      <article class="recipe-card" id="card-pesto-pasta" data-category="pasta" data-ingredients="fusilli or penne packed cups fresh basil leaves pine nuts lightly toasted cloves garlic grated parmesan cheese plus extra to serve extra virgin olive oil lemon juice salt and black pepper to taste cherry tomatoes halved optional garnish">
+        <img src="assets/images/recipes/card/pesto-pasta.webp" alt="Basil Pesto Pasta" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Basil Pesto Pasta</h2>
@@ -143,8 +160,8 @@
       </article>
 
       <!-- Beef Bolognese -->
-      <article class="recipe-card" id="card-beef-bolognese" data-category="pasta">
-        <img src="assets/images/recipes/beef-bolognese.jpg" alt="Beef Bolognese" class="recipe-card-image">
+      <article class="recipe-card" id="card-beef-bolognese" data-category="pasta" data-ingredients="ground beef ground pork onion finely diced carrots finely diced stalks celery finely diced cloves garlic minced olive oil dry white wine can crushed tomatoes tomato paste whole milk bay leaf salt pepper and nutmeg to taste tagliatelle or pappardelle parmesan for serving">
+        <img src="assets/images/recipes/card/beef-bolognese.webp" alt="Beef Bolognese" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Beef Bolognese</h2>
@@ -154,8 +171,8 @@
       </article>
 
       <!-- Spicy Ramen -->
-      <article class="recipe-card" id="card-spicy-ramen" data-category="pasta">
-        <img src="assets/images/recipes/spicy-ramen.jpg" alt="Spicy Ramen" class="recipe-card-image">
+      <article class="recipe-card" id="card-spicy-ramen" data-category="pasta" data-ingredients="chicken or pork broth white miso paste soy sauce gochujang korean chili paste sesame oil cloves garlic minced fresh ginger grated fresh ramen noodles or dried large eggs pork belly slices or chashu pork scallions sliced sheet nori halved corn kernels bamboo shoots and bean sprouts optional toppings butter sesame seeds to garnish">
+        <img src="assets/images/recipes/card/spicy-ramen.webp" alt="Spicy Ramen" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Spicy Ramen</h2>
@@ -167,8 +184,8 @@
       <!-- ===================== MEAT & POULTRY ===================== -->
 
       <!-- Thai Green Curry -->
-      <article class="recipe-card" id="card-green-curry" data-category="meat">
-        <img src="assets/images/recipes/green-curry.jpg" alt="Thai Green Curry" class="recipe-card-image">
+      <article class="recipe-card" id="card-green-curry" data-category="meat" data-ingredients="chicken breast sliced thai green curry paste coconut milk full fat bamboo shoots or snap peas red bell pepper sliced fish sauce brown sugar handful of thai basil leaves">
+        <img src="assets/images/recipes/card/green-curry.webp" alt="Thai Green Curry" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
                         <div class="recipe-card-content">
           <h2>Thai Green Curry</h2>
           <p>Fragrant chicken curry with coconut milk, green chilies, and Thai basil.</p>
@@ -177,8 +194,8 @@
       </article>
 
       <!-- Beef Stir-fry -->
-      <article class="recipe-card" id="card-beef-stir-fry" data-category="meat">
-        <img src="assets/images/recipes/beef-stir-fry.jpg" alt="Beef &amp; Broccoli Stir-fry" class="recipe-card-image">
+      <article class="recipe-card" id="card-beef-stir-fry" data-category="meat" data-ingredients="flank steak thinly sliced heads broccoli cut into florets soy sauce sesame oil brown sugar cloves garlic minced ginger minced cornstarch water">
+        <img src="assets/images/recipes/card/beef-stir-fry.webp" alt="Beef &amp; Broccoli Stir-fry" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Beef &amp; Broccoli Stir-fry</h2>
@@ -188,8 +205,8 @@
       </article>
 
       <!-- Chicken Tikka Masala -->
-      <article class="recipe-card" id="card-tikka-masala" data-category="meat">
-        <img src="assets/images/recipes/chicken-tikka-masala.jpg" alt="Chicken Tikka Masala" class="recipe-card-image">
+      <article class="recipe-card" id="card-tikka-masala" data-category="meat" data-ingredients="boneless chicken thighs cut into chunks plain yogurt lemon juice garam masala cumin turmeric paprika butter large onion finely diced cloves garlic minced fresh ginger grated can crushed tomatoes heavy cream salt to taste fresh cilantro to garnish">
+        <img src="assets/images/recipes/card/chicken-tikka-masala.webp" alt="Chicken Tikka Masala" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Chicken Tikka Masala</h2>
@@ -199,8 +216,8 @@
       </article>
 
       <!-- Beef Tacos -->
-      <article class="recipe-card" id="card-beef-tacos" data-category="meat">
-        <img src="assets/images/recipes/beef-tacos.jpg" alt="Street-Style Beef Tacos" class="recipe-card-image">
+      <article class="recipe-card" id="card-beef-tacos" data-category="meat" data-ingredients="lean ground beef small onion finely diced cloves garlic minced cumin smoked paprika chili powder oregano salt and pepper to taste beef or chicken broth small corn or flour tortillas warmed toppings diced white onion fresh cilantro sliced jalapeño lime wedges salsa sour cream">
+        <img src="assets/images/recipes/card/beef-tacos.webp" alt="Street-Style Beef Tacos" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Street-Style Beef Tacos</h2>
@@ -210,8 +227,8 @@
       </article>
 
       <!-- Honey Garlic Chicken -->
-      <article class="recipe-card" id="card-honey-garlic-chicken" data-category="meat">
-        <img src="assets/images/recipes/honey-garlic-chicken.jpg" alt="Honey Garlic Chicken" class="recipe-card-image">
+      <article class="recipe-card" id="card-honey-garlic-chicken" data-category="meat" data-ingredients="boneless skinless chicken thighs honey soy sauce rice vinegar cloves garlic minced cornstarch mixed with water vegetable oil sriracha optional salt and pepper to taste sesame seeds and sliced scallions to garnish">
+        <img src="assets/images/recipes/card/honey-garlic-chicken.webp" alt="Honey Garlic Chicken" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Honey Garlic Chicken</h2>
@@ -221,8 +238,8 @@
       </article>
 
       <!-- Slow Cooker Pulled Pork -->
-      <article class="recipe-card" id="card-pulled-pork" data-category="meat">
-        <img src="assets/images/recipes/pulled-pork.jpg" alt="Slow Cooker Pulled Pork" class="recipe-card-image">
+      <article class="recipe-card" id="card-pulled-pork" data-category="meat" data-ingredients="boneless pork shoulder brown sugar smoked paprika garlic powder onion powder cumin cayenne pepper salt and black pepper barbecue sauce plus extra for serving apple cider vinegar chicken broth brioche buns for serving coleslaw for serving">
+        <img src="assets/images/recipes/card/pulled-pork.webp" alt="Slow Cooker Pulled Pork" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Slow Cooker Pulled Pork</h2>
@@ -232,8 +249,8 @@
       </article>
 
       <!-- Chili Con Carne -->
-      <article class="recipe-card" id="card-chili-con-carne" data-category="meat">
-        <img src="assets/images/recipes/chili-con-carne.jpg" alt="Chili Con Carne" class="recipe-card-image">
+      <article class="recipe-card" id="card-chili-con-carne" data-category="meat" data-ingredients="ground beef vegetable oil large onion diced red bell pepper diced cloves garlic minced chili powder cumin smoked paprika oregano can kidney beans drained can crushed tomatoes beef broth tomato paste square dark chocolate optional but recommended salt and pepper to taste sour cream cheddar scallions and tortilla chips to serve">
+        <img src="assets/images/recipes/card/chili-con-carne.webp" alt="Chili Con Carne" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Chili Con Carne</h2>
@@ -243,8 +260,8 @@
       </article>
 
       <!-- Chicken Caesar Wrap -->
-      <article class="recipe-card" id="card-chicken-caesar-wrap" data-category="meat">
-        <img src="assets/images/recipes/chicken-caesar-wrap.jpg" alt="Chicken Caesar Wrap" class="recipe-card-image">
+      <article class="recipe-card" id="card-chicken-caesar-wrap" data-category="meat" data-ingredients="boneless chicken breasts garlic powder smoked paprika salt and pepper olive oil large flour tortillas romaine lettuce chopped shaved parmesan croutons lightly crushed caesar dressing lemon for squeezing">
+        <img src="assets/images/recipes/card/chicken-caesar-wrap.webp" alt="Chicken Caesar Wrap" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Chicken Caesar Wrap</h2>
@@ -256,8 +273,8 @@
       <!-- ===================== SEAFOOD ===================== -->
 
       <!-- Baked Lemon Salmon -->
-      <article class="recipe-card" id="card-lemon-salmon" data-category="seafood">
-        <img src="assets/images/recipes/lemon-salmon.jpg" alt="Baked Lemon Salmon" class="recipe-card-image">
+      <article class="recipe-card" id="card-lemon-salmon" data-category="seafood" data-ingredients="salmon fillets lemon thinly sliced olive oil cloves garlic minced fresh dill chopped salt and black pepper to taste">
+        <img src="assets/images/recipes/card/lemon-salmon.webp" alt="Baked Lemon Salmon" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Baked Lemon Salmon</h2>
@@ -267,8 +284,8 @@
       </article>
 
       <!-- Spicy Tuna Roll -->
-      <article class="recipe-card" id="card-tuna-roll" data-category="seafood">
-        <img src="assets/images/recipes/tuna-roll.jpg" alt="Spicy Tuna Roll" class="recipe-card-image">
+      <article class="recipe-card" id="card-tuna-roll" data-category="seafood" data-ingredients="sushi rice cooked rice vinegar sashimi-grade tuna cubed sriracha sauce japanese mayo nori sheets seaweed cucumber slices thinly sliced sesame seeds">
+        <img src="assets/images/recipes/card/tuna-roll.webp" alt="Spicy Tuna Roll" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Spicy Tuna Roll</h2>
@@ -278,8 +295,8 @@
       </article>
 
       <!-- Fish & Chips -->
-      <article class="recipe-card" id="card-fish-and-chips" data-category="seafood">
-        <img src="assets/images/recipes/fish-and-chips.jpg" alt="Fish &amp; Chips" class="recipe-card-image">
+      <article class="recipe-card" id="card-fish-and-chips" data-category="seafood" data-ingredients="cod or haddock fillets about each all-purpose flour plus extra for dredging baking powder salt cold beer lager works best vegetable oil for frying large potatoes cut into thick chips salt and malt vinegar for serving lemon wedges and tartar sauce for serving">
+        <img src="assets/images/recipes/card/fish-and-chips.webp" alt="Fish &amp; Chips" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Fish &amp; Chips</h2>
@@ -289,8 +306,8 @@
       </article>
 
       <!-- Teriyaki Salmon Bowl -->
-      <article class="recipe-card" id="card-teriyaki-salmon-bowl" data-category="seafood">
-        <img src="assets/images/recipes/teriyaki-salmon-bowl.jpg" alt="Teriyaki Salmon Bowl" class="recipe-card-image">
+      <article class="recipe-card" id="card-teriyaki-salmon-bowl" data-category="seafood" data-ingredients="salmon fillets about each soy sauce honey mirin sesame oil fresh ginger grated clove garlic minced short-grain sushi rice cooked cucumber thinly sliced shelled edamame avocado sliced sesame seeds scallions sliced pickled ginger to serve optional">
+        <img src="assets/images/recipes/card/teriyaki-salmon-bowl.webp" alt="Teriyaki Salmon Bowl" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         <div class="recipe-card-content">
           <h2>Teriyaki Salmon Bowl</h2>
           <p>Glossy teriyaki-glazed salmon over rice with cucumber, edamame, and avocado.</p>
@@ -301,8 +318,8 @@
       <!-- ===================== SOUPS ===================== -->
 
       <!-- Roasted Tomato Soup -->
-      <article class="recipe-card" id="card-tomato-soup" data-category="soups">
-        <img src="assets/images/recipes/tomato-soup.jpg" alt="Roasted Tomato Soup" class="recipe-card-image">
+      <article class="recipe-card" id="card-tomato-soup" data-category="soups" data-ingredients="roma tomatoes halved large onion quartered head garlic top sliced off olive oil vegetable broth fresh basil leaves heavy cream optional salt and black pepper to taste">
+        <img src="assets/images/recipes/card/tomato-soup.webp" alt="Roasted Tomato Soup" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Roasted Tomato Soup</h2>
@@ -312,8 +329,8 @@
       </article>
 
       <!-- Lentil Soup -->
-      <article class="recipe-card" id="card-lentil-soup" data-category="soups">
-        <img src="assets/images/recipes/lentil-soup.jpg" alt="Lentil &amp; Spinach Soup" class="recipe-card-image">
+      <article class="recipe-card" id="card-lentil-soup" data-category="soups" data-ingredients="brown or green lentils rinsed large onion chopped carrots diced fresh spinach can diced tomatoes vegetable broth cumin turmeric salt and black pepper to taste">
+        <img src="assets/images/recipes/card/lentil-soup.webp" alt="Lentil &amp; Spinach Soup" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Lentil &amp; Spinach Soup</h2>
@@ -323,8 +340,8 @@
       </article>
 
       <!-- French Onion Soup -->
-      <article class="recipe-card" id="card-french-onion-soup" data-category="soups">
-        <img src="assets/images/recipes/french-onion-soup.jpg" alt="French Onion Soup" class="recipe-card-image">
+      <article class="recipe-card" id="card-french-onion-soup" data-category="soups" data-ingredients="yellow onions thinly sliced butter olive oil sugar cloves garlic minced dry white wine or dry sherry beef broth sprigs fresh thyme bay leaf salt and black pepper to taste baguette sliced into rounds gruyère cheese grated">
+        <img src="assets/images/recipes/card/french-onion-soup.webp" alt="French Onion Soup" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>French Onion Soup</h2>
@@ -334,8 +351,8 @@
       </article>
 
       <!-- Miso Soup -->
-      <article class="recipe-card" id="card-miso-soup" data-category="soups">
-        <img src="assets/images/recipes/miso-soup.jpg" alt="Miso Soup" class="recipe-card-image">
+      <article class="recipe-card" id="card-miso-soup" data-category="soups" data-ingredients="dashi stock or water with dashi powder white or yellow miso paste silken tofu cubed dried wakame seaweed scallions thinly sliced soy sauce optional">
+        <img src="assets/images/recipes/card/miso-soup.webp" alt="Miso Soup" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Miso Soup</h2>
@@ -347,8 +364,8 @@
       <!-- ===================== SALADS & SIDES ===================== -->
 
       <!-- Greek Salad -->
-      <article class="recipe-card" id="card-greek-salad" data-category="salads">
-        <img src="assets/images/recipes/greek-salad.jpg" alt="Classic Greek Salad" class="recipe-card-image">
+      <article class="recipe-card" id="card-greek-salad" data-category="salads" data-ingredients="large tomatoes chopped cucumber sliced red onion thinly sliced kalamata olives feta cheese cubed or crumbled extra virgin olive oil dried oregano salt and black pepper to taste">
+        <img src="assets/images/recipes/card/greek-salad.webp" alt="Classic Greek Salad" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Classic Greek Salad</h2>
@@ -358,8 +375,8 @@
       </article>
 
       <!-- Caesar Salad -->
-      <article class="recipe-card" id="card-caesar-salad" data-category="salads">
-        <img src="assets/images/recipes/caesar-salad.jpg" alt="Chicken Caesar Salad" class="recipe-card-image">
+      <article class="recipe-card" id="card-caesar-salad" data-category="salads" data-ingredients="chicken breasts grilled and sliced head romaine lettuce chopped croutons parmesan cheese shaved caesar dressing lemon juice freshly ground black pepper">
+        <img src="assets/images/recipes/card/caesar-salad.webp" alt="Chicken Caesar Salad" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Chicken Caesar Salad</h2>
@@ -369,8 +386,8 @@
       </article>
 
       <!-- Caprese Skewers -->
-      <article class="recipe-card" id="card-caprese-skewers" data-category="salads">
-        <img src="assets/images/recipes/caprese-skewers.jpg" alt="Caprese Skewers" class="recipe-card-image">
+      <article class="recipe-card" id="card-caprese-skewers" data-category="salads" data-ingredients="cherry tomatoes mini mozzarella balls bocconcini fresh basil leaves balsamic glaze extra virgin olive oil wooden skewers salt and black pepper to taste">
+        <img src="assets/images/recipes/card/caprese-skewers.webp" alt="Caprese Skewers" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Caprese Skewers</h2>
@@ -380,8 +397,8 @@
       </article>
 
       <!-- Roasted Potatoes -->
-      <article class="recipe-card" id="card-roasted-potatoes" data-category="salads">
-        <img src="assets/images/recipes/roasted-potatoes.jpg" alt="Garlic Roasted Potatoes" class="recipe-card-image">
+      <article class="recipe-card" id="card-roasted-potatoes" data-category="salads" data-ingredients="baby potatoes halved olive oil cloves garlic minced fresh rosemary chopped salt black pepper fresh parsley chopped for garnish">
+        <img src="assets/images/recipes/card/roasted-potatoes.webp" alt="Garlic Roasted Potatoes" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Garlic Roasted Potatoes</h2>
@@ -393,8 +410,8 @@
       <!-- ===================== VEGETARIAN ===================== -->
 
       <!-- Mushroom Risotto -->
-      <article class="recipe-card" id="card-mushroom-risotto" data-category="vegetarian">
-        <img src="assets/images/recipes/mushroom-risotto.jpg" alt="Mushroom Risotto" class="recipe-card-image">
+      <article class="recipe-card" id="card-mushroom-risotto" data-category="vegetarian" data-ingredients="arborio rice mixed mushrooms sliced vegetable broth warm white wine onion finely chopped cloves garlic minced butter parmesan cheese fresh thyme and parsley">
+        <img src="assets/images/recipes/card/mushroom-risotto.webp" alt="Mushroom Risotto" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Mushroom Risotto</h2>
@@ -404,8 +421,8 @@
       </article>
 
       <!-- Veggie Fried Rice -->
-      <article class="recipe-card" id="card-veggie-fried-rice" data-category="vegetarian">
-        <img src="assets/images/recipes/veggie-fried-rice.jpg" alt="Vegetable Fried Rice" class="recipe-card-image">
+      <article class="recipe-card" id="card-veggie-fried-rice" data-category="vegetarian" data-ingredients="cooked white or brown rice day-old is ideal vegetable oil sesame oil eggs beaten frozen peas and carrots thawed red bell pepper diced corn kernels spring onions sliced cloves garlic minced fresh ginger grated soy sauce oyster sauce or extra soy sauce for vegetarian white pepper to taste">
+        <img src="assets/images/recipes/card/veggie-fried-rice.webp" alt="Vegetable Fried Rice" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Vegetable Fried Rice</h2>
@@ -415,8 +432,8 @@
       </article>
 
       <!-- Margherita Pizza -->
-      <article class="recipe-card" id="card-margherita-pizza" data-category="vegetarian">
-        <img src="assets/images/recipes/margherita-pizza.jpg" alt="Margherita Pizza" class="recipe-card-image">
+      <article class="recipe-card" id="card-margherita-pizza" data-category="vegetarian" data-ingredients="bread flour or &#x27; &#x27; flour instant yeast sugar salt warm water olive oil plus extra for drizzling can san marzano tomatoes crushed by hand fresh mozzarella torn into pieces fresh basil leaves pinch of flaky sea salt">
+        <img src="assets/images/recipes/card/margherita-pizza.webp" alt="Margherita Pizza" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Margherita Pizza</h2>
@@ -426,8 +443,8 @@
       </article>
 
       <!-- Golden Vegetable Curry -->
-      <article class="recipe-card" id="card-vegetable-curry" data-category="vegetarian">
-        <img src="assets/images/recipes/vegetable-curry.jpg" alt="Golden Vegetable Curry" class="recipe-card-image">
+      <article class="recipe-card" id="card-vegetable-curry" data-category="vegetarian" data-ingredients="coconut oil onion diced cloves garlic minced fresh ginger grated curry powder turmeric cayenne pepper large sweet potato cubed can chickpeas drained can coconut milk can diced tomatoes baby spinach juice of lime salt to taste basmati rice and naan to serve">
+        <img src="assets/images/recipes/card/vegetable-curry.webp" alt="Golden Vegetable Curry" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Golden Vegetable Curry</h2>
@@ -436,11 +453,23 @@
         </div>
       </article>
 
+      <!-- Spinach &amp; Ricotta Lasagna -->
+      <article class="recipe-card" id="card-lasagna" data-category="vegetarian" data-ingredients="lasagna noodles ricotta cheese fresh spinach wilted and squeezed dry marinara sauce shredded mozzarella grated parmesan egg lightly beaten dried oregano">
+        <div class="recipe-card-emoji-container">
+          <span class="card-emoji">🧀</span>
+        </div>
+        <div class="recipe-card-content">
+          <h2>Spinach &amp; Ricotta Lasagna</h2>
+          <p>Layers of tender pasta, creamy ricotta, fresh spinach, and rich marinara sauce.</p>
+          <a href="recipes/lasagna.html">View Recipe &rarr;</a>
+        </div>
+      </article>
+
       <!-- ===================== BAKING & DESSERTS ===================== -->
 
       <!-- Chocolate Chip Cookies -->
-      <article class="recipe-card" id="card-chocolate-cookies" data-category="desserts">
-        <img src="assets/images/recipes/chocolate-cookies.jpg" alt="Chocolate Chip Cookies" class="recipe-card-image">
+      <article class="recipe-card" id="card-chocolate-cookies" data-category="desserts" data-ingredients="butter softened white sugar brown sugar large eggs vanilla extract all-purpose flour baking soda hot water salt semisweet chocolate chips">
+        <img src="assets/images/recipes/card/chocolate-cookies.webp" alt="Chocolate Chip Cookies" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Chocolate Chip Cookies</h2>
@@ -450,8 +479,8 @@
       </article>
 
       <!-- Blueberry Muffins -->
-      <article class="recipe-card" id="card-blueberry-muffins" data-category="desserts">
-        <img src="assets/images/recipes/blueberry-muffins.jpg" alt="Blueberry Muffins" class="recipe-card-image">
+      <article class="recipe-card" id="card-blueberry-muffins" data-category="desserts" data-ingredients="all-purpose flour white sugar salt baking powder vegetable oil egg milk fresh blueberries">
+        <img src="assets/images/recipes/card/blueberry-muffins.webp" alt="Blueberry Muffins" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Blueberry Muffins</h2>
@@ -461,8 +490,8 @@
       </article>
 
       <!-- Apple Crisp -->
-      <article class="recipe-card" id="card-apple-crisp" data-category="desserts">
-        <img src="assets/images/recipes/apple-crisp.jpg" alt="Apple Crisp" class="recipe-card-image">
+      <article class="recipe-card" id="card-apple-crisp" data-category="desserts" data-ingredients="large granny smith apples peeled and sliced white sugar ground cinnamon rolled oats all-purpose flour brown sugar butter chilled and cubed">
+        <img src="assets/images/recipes/card/apple-crisp.webp" alt="Apple Crisp" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Apple Crisp</h2>
@@ -472,8 +501,8 @@
       </article>
 
       <!-- Banana Bread -->
-      <article class="recipe-card" id="card-banana-bread" data-category="desserts">
-        <img src="assets/images/recipes/banana-bread.jpg" alt="Banana Bread" class="recipe-card-image">
+      <article class="recipe-card" id="card-banana-bread" data-category="desserts" data-ingredients="very ripe bananas mashed melted butter sugar large egg beaten vanilla extract baking soda pinch of salt all-purpose flour chopped walnuts optional">
+        <img src="assets/images/recipes/card/banana-bread.webp" alt="Banana Bread" class="recipe-card-image" width="640" height="640" loading="lazy" decoding="async">
         
                 <div class="recipe-card-content">
           <h2>Banana Bread</h2>
@@ -483,7 +512,7 @@
       </article>
 
       <!-- Cinnamon Rolls -->
-      <article class="recipe-card" id="card-cinnamon-rolls" data-category="desserts">
+      <article class="recipe-card" id="card-cinnamon-rolls" data-category="desserts" data-ingredients="all-purpose flour sugar packet instant yeast salt warm milk melted butter large egg filling softened butter brown sugar cinnamon icing cream cheese powdered sugar milk vanilla">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🧁</span>
@@ -496,7 +525,7 @@
       </article>
 
       <!-- Classic Cheesecake -->
-      <article class="recipe-card" id="card-cheesecake" data-category="desserts">
+      <article class="recipe-card" id="card-cheesecake" data-category="desserts" data-ingredients="crust graham crackers crushed melted butter sugar filling cream cheese softened sugar cornstarch large eggs egg yolk sour cream vanilla extract zest of lemon fresh berries or cherry compote to serve">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🍰</span>
@@ -508,10 +537,22 @@
         </div>
       </article>
 
+      <!-- Sticky Toffee Pudding -->
+      <article class="recipe-card" id="card-toffee-pudding" data-category="desserts" data-ingredients="dates chopped boiling water baking soda butter softened brown sugar eggs self-raising flour vanilla extract">
+        <div class="recipe-card-emoji-container">
+          <span class="card-emoji">🍮</span>
+        </div>
+        <div class="recipe-card-content">
+          <h2>Sticky Toffee Pudding</h2>
+          <p>A moist date cake smothered in a rich, buttery toffee sauce.</p>
+          <a href="recipes/toffee-pudding.html">View Recipe &rarr;</a>
+        </div>
+      </article>
+
       <!-- ===================== MICROWAVE ===================== -->
 
       <!-- Microwave Mug Cake -->
-      <article class="recipe-card" id="card-mug-cake" data-category="microwave">
+      <article class="recipe-card" id="card-mug-cake" data-category="microwave" data-ingredients="all-purpose flour sugar cocoa powder baking powder pinch of salt milk vegetable oil or melted butter vanilla extract chocolate chips optional ice cream or whipped cream to serve">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">☕</span>
@@ -524,7 +565,7 @@
       </article>
 
       <!-- Microwave Mac & Cheese -->
-      <article class="recipe-card" id="card-microwave-mac-cheese" data-category="microwave">
+      <article class="recipe-card" id="card-microwave-mac-cheese" data-category="microwave" data-ingredients="elbow macaroni dry water plus more as needed whole milk shredded cheddar cheese butter pinch of salt pinch of paprika or mustard powder optional">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🧀</span>
@@ -537,7 +578,7 @@
       </article>
 
       <!-- Microwave Scrambled Eggs -->
-      <article class="recipe-card" id="card-microwave-scrambled-eggs" data-category="microwave">
+      <article class="recipe-card" id="card-microwave-scrambled-eggs" data-category="microwave" data-ingredients="large eggs milk butter salt and pepper to taste shredded cheese chives or hot sauce optional toppings">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🥚</span>
@@ -550,7 +591,7 @@
       </article>
 
       <!-- Microwave Baked Potato -->
-      <article class="recipe-card" id="card-microwave-baked-potato" data-category="microwave">
+      <article class="recipe-card" id="card-microwave-baked-potato" data-category="microwave" data-ingredients="large russet potato olive oil salt toppings butter sour cream shredded cheddar chives bacon bits salt and pepper">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🥔</span>
@@ -563,7 +604,7 @@
       </article>
 
       <!-- Microwave Mug Brownie -->
-      <article class="recipe-card" id="card-mug-brownie" data-category="microwave">
+      <article class="recipe-card" id="card-mug-brownie" data-category="microwave" data-ingredients="melted butter sugar brown sugar cocoa powder pinch of salt vanilla extract egg yolk all-purpose flour chocolate chips a scoop of vanilla ice cream to serve">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🍫</span>
@@ -576,7 +617,7 @@
       </article>
 
       <!-- Microwave Loaded Nachos -->
-      <article class="recipe-card" id="card-microwave-nachos" data-category="microwave">
+      <article class="recipe-card" id="card-microwave-nachos" data-category="microwave" data-ingredients="large handful of tortilla chips shredded cheddar or mexican blend cheese canned black beans drained pickled jalapeño slices toppings after microwaving sour cream guacamole salsa diced tomato sliced scallions cilantro">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🌮</span>
@@ -591,7 +632,7 @@
       <!-- ===================== HOBBIT FARE ===================== -->
 
       <!-- Bilbo's Seed Cake -->
-      <article class="recipe-card" id="card-seed-cake" data-category="hobbit">
+      <article class="recipe-card" id="card-seed-cake" data-category="hobbit" data-ingredients="unsalted butter softened caster sugar large eggs self-raising flour caraway seeds whole milk vanilla extract zest of lemon pinch of salt demerara sugar for the top">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🍰</span>
@@ -604,7 +645,7 @@
       </article>
 
       <!-- Mushroom & Ale Stew -->
-      <article class="recipe-card" id="card-mushroom-ale-stew" data-category="hobbit">
+      <article class="recipe-card" id="card-mushroom-ale-stew" data-category="hobbit" data-ingredients="mixed mushrooms button cremini oyster thickly sliced butter olive oil large onion diced cloves garlic minced carrots chunked stalks celery sliced medium potatoes cubed dark ale or stout vegetable or beef broth tomato paste flour sprigs fresh thyme bay leaf salt pepper and a dash of worcestershire sauce crusty bread for serving">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🍄</span>
@@ -617,7 +658,7 @@
       </article>
 
       <!-- Shire Pork Pie -->
-      <article class="recipe-card" id="card-pork-pie" data-category="hobbit">
+      <article class="recipe-card" id="card-pork-pie" data-category="hobbit" data-ingredients="hot-water crust plain flour lard water salt egg for glaze filling pork shoulder finely chopped not minced unsmoked bacon finely diced sage white pepper allspice salt small onion grated splash of worcestershire jelly optional chicken stock gelatin powder">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🥧</span>
@@ -630,7 +671,7 @@
       </article>
 
       <!-- Elevenses Scones -->
-      <article class="recipe-card" id="card-scones" data-category="hobbit">
+      <article class="recipe-card" id="card-scones" data-category="hobbit" data-ingredients="self-raising flour plus extra for dusting salt baking powder cold unsalted butter cubed caster sugar whole milk vanilla extract egg beaten for glaze clotted cream and strawberry jam to serve">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🫖</span>
@@ -643,7 +684,7 @@
       </article>
 
       <!-- Gaffer's Shepherd's Pie -->
-      <article class="recipe-card" id="card-shepherds-pie" data-category="hobbit">
+      <article class="recipe-card" id="card-shepherds-pie" data-category="hobbit" data-ingredients="filling ground lamb onion diced carrots diced frozen peas cloves garlic minced tomato paste worcestershire sauce beef or lamb broth flour fresh rosemary chopped sprigs thyme salt and pepper topping yukon gold potatoes peeled and cubed butter warm milk salt and white pepper shredded cheddar optional">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🥘</span>
@@ -656,7 +697,7 @@
       </article>
 
       <!-- Bramble-Berry Crumble -->
-      <article class="recipe-card" id="card-blackberry-crumble" data-category="hobbit">
+      <article class="recipe-card" id="card-blackberry-crumble" data-category="hobbit" data-ingredients="fruit filling blackberries fresh or frozen bramley apples peeled and sliced caster sugar lemon juice cornstarch crumble topping plain flour cold butter cubed demerara sugar rolled oats cinnamon pinch of salt custard or vanilla ice cream to serve">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🫐</span>
@@ -671,7 +712,7 @@
       <!-- ===================== VANCIAN FARE ===================== -->
 
       <!-- Saffron-Poached Quail -->
-      <article class="recipe-card" id="card-saffron-quail" data-category="vancian">
+      <article class="recipe-card" id="card-saffron-quail" data-category="vancian" data-ingredients="whole quail semi-boneless large pinch of saffron threads about chicken stock dry white wine pomegranate molasses honey butter shallot finely diced cloves garlic sliced cinnamon stick bay leaves seeds of pomegranate for garnish fresh mint leaves salt and white pepper couscous or saffron rice to serve">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🪶</span>
@@ -684,7 +725,7 @@
       </article>
 
       <!-- Braised Lamb Shanks -->
-      <article class="recipe-card" id="card-braised-lamb-shanks" data-category="vancian">
+      <article class="recipe-card" id="card-braised-lamb-shanks" data-category="vancian" data-ingredients="lamb shanks olive oil large onion roughly chopped carrots cut into chunks stalks celery chopped cloves garlic smashed tomato paste robust red wine a côtes du rhône or similar beef or lamb stock sprigs fresh rosemary sprigs fresh thyme bay leaves strip of orange peel salt and freshly ground black pepper creamy polenta or mashed potato to serve fresh parsley chopped to garnish">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🍖</span>
@@ -697,7 +738,7 @@
       </article>
 
       <!-- Honeyed Fig & Walnut Tart -->
-      <article class="recipe-card" id="card-fig-walnut-tart" data-category="vancian">
+      <article class="recipe-card" id="card-fig-walnut-tart" data-category="vancian" data-ingredients="pastry plain flour cold butter cubed icing sugar egg yolk ice water pinch of salt walnut frangipane walnuts finely ground butter softened caster sugar eggs flour vanilla extract topping ripe figs quartered honey butter zest of orange pinch of cinnamon crème fraîche to serve">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🍒</span>
@@ -710,7 +751,7 @@
       </article>
 
       <!-- Spiced Duck -->
-      <article class="recipe-card" id="card-spiced-duck" data-category="vancian">
+      <article class="recipe-card" id="card-spiced-duck" data-category="vancian" data-ingredients="duck breasts about each chinese five-spice powder salt and pepper juice of blood oranges or navel oranges zest of orange honey soy sauce whole star anise butter shallot finely sliced chicken stock rice vinegar sautéed greens or roasted root vegetables to serve">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🦆</span>
@@ -723,7 +764,7 @@
       </article>
 
       <!-- Saffron Risotto -->
-      <article class="recipe-card" id="card-saffron-risotto" data-category="vancian">
+      <article class="recipe-card" id="card-saffron-risotto" data-category="vancian" data-ingredients="arborio rice large pinch saffron threads hot fish or chicken stock dry white wine large prawns peeled and deveined large shallot finely diced cloves garlic minced olive oil cold butter cubed parmesan finely grated zest and juice of lemon salt white pepper and a pinch of cayenne fresh chives to garnish">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🥘</span>
@@ -736,7 +777,7 @@
       </article>
 
       <!-- Rosewater Panna Cotta -->
-      <article class="recipe-card" id="card-rosewater-panna-cotta" data-category="vancian">
+      <article class="recipe-card" id="card-rosewater-panna-cotta" data-category="vancian" data-ingredients="double cream whole milk caster sugar rosewater adjust to taste too much and the dish tastes of soap almond extract powdered gelatin packet cold water garnish crushed pistachios honey dried rose petals optional pomegranate seeds">
         
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🌹</span>
@@ -751,7 +792,7 @@
       <!-- ===================== ELVEN FARE ===================== -->
 
       <!-- Lembas Bread -->
-      <article class="recipe-card" id="card-lembas-bread" data-category="elven">
+      <article class="recipe-card" id="card-lembas-bread" data-category="elven" data-ingredients="all-purpose flour baking powder salt cold butter cubed brown sugar cinnamon heavy cream vanilla extract honey">
         <!-- <img src="assets/images/recipes/lembas-bread.jpg" alt="Lembas Bread" class="recipe-card-image"> -->
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🍃</span>
@@ -764,7 +805,7 @@
       </article>
 
       <!-- Miruvor -->
-      <article class="recipe-card" id="card-miruvor" data-category="elven">
+      <article class="recipe-card" id="card-miruvor" data-category="elven" data-ingredients="filtered water wildflower honey dried elderflower cinnamon stick thin slices of fresh ginger strip of lemon zest splash of rosewater optional">
         <!-- <img src="assets/images/recipes/miruvor.jpg" alt="Miruvor" class="recipe-card-image"> -->
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🍯</span>
@@ -777,7 +818,7 @@
       </article>
 
       <!-- Wild Woodland Salad -->
-      <article class="recipe-card" id="card-woodland-salad" data-category="elven">
+      <article class="recipe-card" id="card-woodland-salad" data-category="elven" data-ingredients="mixed greens arugula spinach watercress fresh blackberries or blueberries toasted pine nuts creamy goat cheese crumbled edible flower petals violets or nasturtiums dressing olive oil blackberry vinegar honey salt pepper">
         <!-- <img src="assets/images/recipes/woodland-salad.jpg" alt="Wild Woodland Salad" class="recipe-card-image"> -->
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🥗</span>
@@ -790,7 +831,7 @@
       </article>
 
       <!-- Honey-Thyme Rainbow Trout -->
-      <article class="recipe-card" id="card-rainbow-trout" data-category="elven">
+      <article class="recipe-card" id="card-rainbow-trout" data-category="elven" data-ingredients="whole rainbow trout cleaned wildflower honey olive oil sprigs fresh thyme lemon thinly sliced sea salt and cracked black pepper">
         <!-- <img src="assets/images/recipes/rainbow-trout.jpg" alt="Honey-Thyme Rainbow Trout" class="recipe-card-image"> -->
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🐟</span>
@@ -805,7 +846,7 @@
       <!-- ===================== DWARVEN DELIGHTS ===================== -->
 
       <!-- Dwarven Cram -->
-      <article class="recipe-card" id="card-dwarven-cram" data-category="dwarven">
+      <article class="recipe-card" id="card-dwarven-cram" data-category="dwarven" data-ingredients="stone-ground whole wheat flour rolled oats pulsed into a coarse flour salt honey for a hint of flavor water add slowly lard or butter melted">
         <!-- <img src="assets/images/recipes/dwarven-cram.jpg" alt="Dwarven Cram" class="recipe-card-image"> -->
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">⛏️</span>
@@ -818,7 +859,7 @@
       </article>
 
       <!-- Mountain Boar Roast -->
-      <article class="recipe-card" id="card-boar-roast" data-category="dwarven">
+      <article class="recipe-card" id="card-boar-roast" data-category="dwarven" data-ingredients="pork shoulder or wild boar leg bone-in skin-on coarse sea salt black peppercorns crushed cloves garlic smashed sprigs rosemary dark ale for the pan">
         <!-- <img src="assets/images/recipes/boar-roast.jpg" alt="Mountain Boar Roast" class="recipe-card-image"> -->
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🍖</span>
@@ -831,7 +872,7 @@
       </article>
 
       <!-- Moria Mushroom Pasty -->
-      <article class="recipe-card" id="card-mushroom-pasty" data-category="dwarven">
+      <article class="recipe-card" id="card-mushroom-pasty" data-category="dwarven" data-ingredients="shortcrust pastry pre-made or handmade mixed mushrooms chestnut portobello roughly chopped large onion diced butter flour stout or dark beer thyme egg for wash">
         <!-- <img src="assets/images/recipes/mushroom-pasty.jpg" alt="Moria Mushroom Pasty" class="recipe-card-image"> -->
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🥧</span>
@@ -844,7 +885,7 @@
       </article>
 
       <!-- Stone-Hearth Root Mash -->
-      <article class="recipe-card" id="card-root-mash" data-category="dwarven">
+      <article class="recipe-card" id="card-root-mash" data-category="dwarven" data-ingredients="large potatoes peeled and cubed large parsnips peeled and cubed large turnip peeled and cubed butter the more the better heavy cream or whole milk salt and a lot of black pepper">
         <!-- <img src="assets/images/recipes/root-mash.jpg" alt="Stone-Hearth Root Mash" class="recipe-card-image"> -->
         <div class="recipe-card-emoji-container">
           <span class="card-emoji">🥔</span>

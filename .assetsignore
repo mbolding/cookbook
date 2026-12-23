@@ -7,3 +7,4 @@
 .DS_Store
 wrangler.jsonc
 *.py
+README.md

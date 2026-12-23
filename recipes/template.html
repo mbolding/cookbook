@@ -8,17 +8,21 @@
   <link rel="manifest" href="../manifest.json">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/cook.js" defer></script>
 </head>
 <body>
   <header>
-    <h1 style="margin-top: 1rem;">Recipe Name</h1>
+    <a class="home-link" href="../index.html">&larr; All recipes</a>
+    <h1>Recipe Name</h1>
   </header>
 
   <main>
     <article class="recipe-detail">
-      <!-- Optional Hero Image -->
-      <!-- <img src="../assets/images/recipes/placeholder.jpg" alt="Recipe Name" class="recipe-hero-image"> -->
+      <!-- Optional photo: save it as assets/images/recipes/recipe-name.jpg, then run
+           python3 update_site.py, which makes the smaller copy used here. -->
+      <!-- <img src="../assets/images/recipes/page/recipe-name.webp" alt="Recipe Name" class="recipe-hero-image"> -->
       
+      <div class="recipe-detail-content">
       <div class="recipe-meta">
         <span>Prep: 10 mins</span>
         <span>Cook: 20 mins</span>
@@ -47,6 +51,7 @@
           <li>Step three description.</li>
         </ol>
       </section>
+      </div>
     </article>
   </main>
 

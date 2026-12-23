@@ -824,27 +824,139 @@ a:focus-visible {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-surface-hover);
 }
+
+/* ========================================
+   Search
+   ======================================== */
+.search {
+  max-width: 460px;
+  margin: 0 auto var(--space-lg);
+}
+
+.search input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 1rem; /* smaller than 16px makes iPhones zoom in */
+  padding: 0.7rem 1.2rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-xl);
+}
+
+.search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search input:focus-visible,
+.cook-bar button:focus-visible,
+.tick:focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 3px;
+  outline-offset: 2px;
 }
 
 /* ========================================
-   Scrollbar styling
+   Home link on recipe pages
    ======================================== */
-::-webkit-scrollbar {
-  width: 8px;
+.home-link {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-sm);
+  left: var(--space-md);
 }
 
-::-webkit-scrollbar-track {
-  background: var(--color-bg);
+/* ========================================
+   Cooking tools (added by cook.js)
+   ======================================== */
+.cook-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
 }
 
-::-webkit-scrollbar-thumb {
+.cook-bar button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--space-md);
+  font: 600 0.9rem var(--font-sans);
+  color: var(--color-text);
   background: var(--color-surface-raised);
-  border-radius: 4px;
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-surface-hover);
+.cook-bar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cook-bar .cook-start {
+  color: #fff;
+  background: #b0520f;
+  border-color: transparent;
+}
+
+.servings {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.servings output {
+  min-width: 6.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cook-note {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.cook-note:empty,
+.cook-bar [hidden] {
+  display: none;
+}
+
+.has-ticks ul {
+  list-style: none;
+  margin-left: 0;
+}
+
+.has-ticks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.has-ticks .tick {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2em;
+  accent-color: var(--color-accent);
+}
+
+.has-ticks .tick:checked + span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+/* While cooking: just the list and the steps, in bigger type */
+.cooking .recipe-hero-image,
+.cooking .recipe-hero-emoji-container,
+.cooking .recipe-description,
+.cooking .theme-toggle {
+  display: none;
+}
+
+.cooking .recipe-section li {
+  font-size: 1.15rem;
+  color: var(--color-text);
 }

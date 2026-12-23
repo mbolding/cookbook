@@ -1,62 +1,91 @@
-// Category filter for the homepage recipe grid
+// Category buttons and search box for the homepage recipe grid
 (function() {
   document.addEventListener('DOMContentLoaded', function() {
     var filterBar = document.getElementById('filter-bar');
     var grid = document.getElementById('recipe-grid');
     var countEl = document.getElementById('recipe-count');
+    var search = document.getElementById('recipe-search');
 
-    if (!filterBar || !grid) return;
+    if (!filterBar || !grid || !search) return;
 
     var buttons = filterBar.querySelectorAll('.filter-btn');
-    var cards = grid.querySelectorAll('.recipe-card');
-    var totalCount = cards.length;
+    var category = 'all';
 
-    // Update the count display
-    function updateCount(shown, category) {
-      if (category === 'all') {
-        countEl.innerHTML = 'Showing all <strong>' + totalCount + '</strong> recipes';
-      } else {
-        var label = filterBar.querySelector('[data-filter="' + category + '"]');
-        var catName = label ? label.textContent.trim() : category;
-        countEl.innerHTML = 'Showing <strong>' + shown + '</strong> ' + catName + ' recipe' + (shown !== 1 ? 's' : '');
-      }
+    // Lowercase, without accents, so "gruyere" finds "Gruyère"
+    function plain(text) {
+      return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     }
 
-    // Filter cards
-    function filterCards(category) {
-      var visibleCount = 0;
-      var delay = 0;
+    function categoryName(name) {
+      return filterBar.querySelector('[data-filter="' + name + '"]').textContent.trim();
+    }
+
+    // What the search looks through: name, description, category and ingredients.
+    // The ingredients are put on each card by update_site.py.
+    var cards = Array.from(grid.querySelectorAll('.recipe-card')).map(function(el) {
+      return {
+        el: el,
+        category: el.dataset.category,
+        text: ' ' + plain([
+          el.querySelector('h2').textContent,
+          el.querySelector('p').textContent,
+          categoryName(el.dataset.category),
+          el.dataset.ingredients || ''
+        ].join(' ')).replace(/[^a-z0-9]+/g, ' ')
+      };
+    });
+
+    function update(animate) {
+      var query = search.value.trim();
+      // Every word has to start a word on the card, so "ham" doesn't find "graham"
+      var words = plain(query).split(/[^a-z0-9]+/).filter(Boolean);
+      var shown = 0;
 
       cards.forEach(function(card) {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-          card.style.display = '';
-          // Re-trigger entrance animation
-          card.style.animation = 'none';
-          card.offsetHeight; // trigger reflow
-          card.style.animation = 'cardFadeIn 0.5s var(--ease-out) ' + delay + 's both';
-          delay += 0.025;
-          visibleCount++;
+        var match = (category === 'all' || card.category === category) &&
+          words.every(function(word) { return card.text.includes(' ' + word); });
+        card.el.style.display = match ? '' : 'none';
+        if (match && animate) {
+          card.el.style.animation = 'none';
+          card.el.offsetHeight; // trigger reflow, so the entrance animation runs again
+          card.el.style.animation = 'cardFadeIn 0.5s var(--ease-out) ' + shown * 0.025 + 's both';
         } else {
-          card.style.display = 'none';
+          card.el.style.animation = 'none';
         }
+        if (match) shown++;
       });
 
-      updateCount(visibleCount, category);
+      showCount(shown, query);
     }
 
-    // Button click handlers
+    function showCount(shown, query) {
+      var all = category === 'all' && !query;
+      var number = document.createElement('strong');
+      number.textContent = shown;
+      countEl.replaceChildren(
+        all ? 'Showing all ' : 'Showing ',
+        number,
+        (category === 'all' ? '' : ' ' + categoryName(category)) +
+          ' recipe' + (shown === 1 ? '' : 's') +
+          (query ? ' for “' + query + '”' : '')
+      );
+    }
+
     buttons.forEach(function(btn) {
       btn.addEventListener('click', function() {
-        // Update active state
-        buttons.forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-
-        // Filter
-        filterCards(btn.getAttribute('data-filter'));
+        buttons.forEach(function(b) { b.classList.toggle('active', b === btn); });
+        category = btn.dataset.filter;
+        update(true);
       });
     });
 
-    // Initialize with the count
-    updateCount(totalCount, 'all');
+    search.addEventListener('input', function() { update(false); });
+    // Enter puts the phone's keyboard away, so the results can be seen
+    search.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') search.blur();
+    });
+
+    if (search.value) update(false); // the browser kept the search on Back
+    else showCount(cards.length, '');
   });
 })();

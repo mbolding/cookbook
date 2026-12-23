@@ -1,11 +1,12 @@
 // Works offline, but always asks the site first, so an update shows on the next visit.
 // The saved copy is only used when there's no connection.
-const CACHE_NAME = 'cookbook-v2';
+const CACHE_NAME = 'cookbook-v3';
 const ASSETS = [
   '/',
   '/assets/css/style.css',
   '/assets/js/theme.js',
   '/assets/js/filter.js',
+  '/assets/js/cook.js',
   '/assets/images/icon-512.svg',
   '/manifest.json'
 ];

@@ -912,6 +912,22 @@ a:focus-visible {
   font-weight: 600;
 }
 
+.loaf-sizes {
+  flex-wrap: wrap;
+}
+
+.loaf-sizes span {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cook-bar .loaf-sizes [aria-pressed="true"] {
+  color: #fff;
+  background: #b0520f;
+  border-color: transparent;
+}
+
 .cook-note {
   flex-basis: 100%;
   font-size: 0.85rem;
@@ -959,4 +975,125 @@ a:focus-visible {
 .cooking .recipe-section li {
   font-size: 1.15rem;
   color: var(--color-text);
+}
+
+.recipe-section p + p {
+  margin-top: var(--space-sm);
+}
+
+.recipe-section p a {
+  color: var(--color-accent-light);
+}
+
+/* ========================================
+   Timers on recipe pages
+   ======================================== */
+.step-timers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.has-ticks .step-timers {
+  margin-left: 2rem;
+}
+
+.step-timers button,
+.timer button {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  font: 600 0.85rem var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+}
+
+.step-timers button:focus-visible,
+.timer button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.timer-panel {
+  position: fixed;
+  z-index: 50;
+  inset: auto 0 0;
+  max-height: 45vh;
+  overflow-y: auto;
+  padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border-hover);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.timer-panel[hidden] {
+  display: none;
+}
+
+/* Lift the light and dark button clear of the timers */
+.has-timers .theme-toggle {
+  bottom: calc(var(--timer-height) + var(--space-sm));
+}
+
+.timer,
+.timer-note {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+}
+
+.timer strong {
+  min-width: 4.5rem;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer span {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.timer button {
+  flex: none;
+}
+
+.timer.done strong {
+  color: var(--color-accent-light);
+}
+
+.timer.done button:last-child {
+  color: #fff;
+  background: #b0520f;
+  border-color: transparent;
+}
+
+.timer-note {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.timer-announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media print {
+  .step-timers,
+  .timer-panel {
+    display: none;
+  }
 }

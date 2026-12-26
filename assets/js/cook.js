@@ -1,4 +1,4 @@
-// Cooking tools for recipe pages: change the servings, tick things off, and a
+// Cooking tools for recipe pages: change the servings or loaf size, tick things off, and a
 // cooking mode with bigger text that keeps the screen awake.
 (function() {
   var recipe = document.querySelector('.recipe-detail');
@@ -152,6 +152,38 @@
       (yieldParts ? 'the original ' + base : 'one batch') + '.';
   }
 
+  /* ---------- Changing the size of a bread machine loaf ---------- */
+
+  // A bread machine recipe lists its sizes on the meta line, and gives the tested amounts
+  // for each: <span data-amounts="1 cup|2 cups|3 cups">2 cups</span>. They aren't simply
+  // scaled, because the yeast and salt don't grow in step with the flour.
+  var SIZE_KEY = 'cookbook-loaf-size';
+  var sizes = meta.dataset.sizes ? meta.dataset.sizes.split('|') : null;
+  var sizeButtons = [];
+
+  function setSize(size) {
+    recipe.querySelectorAll('[data-amounts]').forEach(function(el) {
+      el.textContent = el.dataset.amounts.split('|')[sizes.indexOf(size)];
+    });
+    sizeButtons.forEach(function(el) {
+      el.setAttribute('aria-pressed', String(el.textContent === size));
+    });
+  }
+
+  function savedSize() {
+    try {
+      var saved = localStorage.getItem(SIZE_KEY);
+      return sizes.includes(saved) ? saved : meta.dataset.size;
+    } catch (err) {
+      return meta.dataset.size;
+    }
+  }
+
+  function chooseSize(size) {
+    setSize(size);
+    try { localStorage.setItem(SIZE_KEY, size); } catch (err) { /* it just won't be remembered */ }
+  }
+
   /* ---------- Ticking things off ---------- */
 
   var STORAGE_KEY = 'cookbook-ticks:' + location.pathname.replace(/\.html$/, '');
@@ -250,7 +282,19 @@
   var output = document.createElement('output');
   var servings = document.createElement('div');
   servings.className = 'servings';
-  servings.append(less, output, more);
+  if (sizes) {
+    sizeButtons = sizes.map(function(size) {
+      return button(size, '', function() { chooseSize(size); });
+    });
+    var sizeLabel = document.createElement('span');
+    sizeLabel.textContent = 'Bread machine size';
+    servings.classList.add('loaf-sizes');
+    servings.setAttribute('role', 'group');
+    servings.setAttribute('aria-label', 'Bread machine size');
+    servings.append.apply(servings, [sizeLabel].concat(sizeButtons));
+  } else {
+    servings.append(less, output, more);
+  }
   var clear = button('Clear ticks', 'clear', function() {
     boxes.forEach(function(box) { box.checked = false; });
     saveTicks();
@@ -263,7 +307,7 @@
   meta.after(bar);
 
   // The servings buttons take over from the "Serves: 4" tag
-  if (yieldTag) yieldTag.remove();
+  if (yieldTag && !sizes) yieldTag.remove();
   recipe.classList.add('has-ticks');
   var description = recipe.querySelector('.recipe-section');
   if (description && !description.querySelector('li')) description.classList.add('recipe-description');
@@ -271,6 +315,7 @@
   var saved = readTicks();
   boxes.forEach(function(box, i) { box.checked = !!saved[i]; });
   saveTicks();
-  setAmount(base);
+  if (sizes) setSize(savedSize());
+  else setAmount(base);
   document.addEventListener('visibilitychange', keepAwake);
 })();

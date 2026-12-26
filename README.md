@@ -14,3 +14,11 @@ build step: merging to `main` puts the files on the site through Cloudflare.
 
 Start each ingredient with its amount (`2 tbsp butter`), so the servings buttons
 can change it.
+
+The times in the steps get timer buttons by themselves, as long as they are written
+like `25–30 minutes` or `1 1/2 hours`. A range starts at its short end.
+
+For a bread machine loaf that comes in several sizes, list the sizes on the
+`recipe-meta` line (`data-sizes="1 lb|1.5 lb|2 lb" data-size="1.5 lb"`) and give the
+amount for each: `<span data-amounts="1 cup|2 cups|3 cups">2 cups</span> flour`.
+`recipes/bread-machine-white-loaf.html` is an example.

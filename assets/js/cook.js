@@ -14,8 +14,8 @@
     [5 / 8, '5/8'], [2 / 3, '2/3'], [3 / 4, '3/4'], [7 / 8, '7/8'], [1, '']];
   var METRIC = /^\s*(g|kg|ml|liters?)\b/i;
   var SPOONS = /^(\s*)(cups?|tbsp)\b/i;
-  // One number: "1 1/2", "3/4", "1.5" or "2", but not the 00 in "'00' flour"
-  var NUMBER = /(?<!['\d.\/])(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(?![\d'])/g;
+  // One number: "1 1/2", "3/4", "1.5" or "2", but not the 00 in "'00' flour" or a temperature
+  var NUMBER = /(?<!['\d.\/])(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(?![\d'°])/g;
   var PLURALS = [['cup', 'cups'], ['clove', 'cloves'], ['can', 'cans'], ['sprig', 'sprigs'], ['slice', 'slices'],
     ['stalk', 'stalks'], ['head', 'heads'], ['packet', 'packets'], ['strip', 'strips'], ['sheet', 'sheets'],
     ['square', 'squares'], ['liter', 'liters'], ['stick', 'sticks'], ['leaf', 'leaves'], ['yolk', 'yolks'],

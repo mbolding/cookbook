@@ -148,14 +148,15 @@
     return el;
   }
 
-  steps.forEach(function(li, i) {
+  steps.forEach(function(li) {
+    var step = Array.from(li.parentNode.children).indexOf(li) + 1;
     var times = findTimes(li.textContent);
     if (!times.length) return;
     var row = document.createElement('div');
     row.className = 'step-timers';
     times.forEach(function(seconds) {
       var name = lengthName(seconds);
-      row.append(button('⏱ ' + name, 'Start a ' + name + ' timer', function() { startTimer(seconds, i + 1); }));
+      row.append(button('⏱ ' + name, 'Start a ' + name + ' timer', function() { startTimer(seconds, step); }));
     });
     li.append(row);
   });

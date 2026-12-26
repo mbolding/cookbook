@@ -9,6 +9,8 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/theme.js"></script>
+  <!-- Open on the categories, unless the address names one (#bread) or #all -->
+  <script>document.documentElement.classList.add(location.hash.length < 2 ? 'front' : 'waiting');</script>
 </head>
 <body>
   <header>
@@ -22,8 +24,84 @@
       <input type="search" id="recipe-search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients" autocomplete="off" enterkeyhint="search">
     </div>
 
+    <!-- The front page: one tile per category. filter.js fills in the counts. -->
+    <nav class="category-tiles" id="category-tiles" aria-label="Recipe categories">
+      <a class="category-tile" href="#breakfast">
+        <img src="assets/images/recipes/tile/pancakes.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Breakfast</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#pasta">
+        <img src="assets/images/recipes/tile/pad-thai.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Pasta &amp; Noodles</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#meat">
+        <img src="assets/images/recipes/tile/beef-tacos.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Meat &amp; Poultry</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#seafood">
+        <img src="assets/images/recipes/tile/lemon-salmon.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Seafood</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#soups">
+        <img src="assets/images/recipes/tile/french-onion-soup.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Soups</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#salads">
+        <img src="assets/images/recipes/tile/greek-salad.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Salads &amp; Sides</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#vegetarian">
+        <img src="assets/images/recipes/tile/margherita-pizza.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Vegetarian</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#bread">
+        <span class="category-emoji" aria-hidden="true">🍞</span>
+        <span class="category-name">Bread</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#desserts">
+        <img src="assets/images/recipes/tile/chocolate-cookies.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Baking &amp; Desserts</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#microwave">
+        <img src="assets/images/recipes/tile/mug-cake.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Microwave</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#hobbit">
+        <img src="assets/images/recipes/tile/scones.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Hobbit Fare</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#vancian">
+        <img src="assets/images/recipes/tile/fig-walnut-tart.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Vancian Fare</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#elven">
+        <img src="assets/images/recipes/tile/woodland-salad.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Elven Fare</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-tile" href="#dwarven">
+        <img src="assets/images/recipes/tile/boar-roast.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <span class="category-name">Dwarven Delights</span>
+        <span class="category-count"></span>
+      </a>
+      <a class="category-all" href="#all">Browse all <span id="total-count"></span> recipes</a>
+    </nav>
+
     <!-- Category Filter Bar -->
-    <nav class="filter-bar" id="filter-bar" aria-label="Recipe categories">
+    <nav class="filter-bar" id="filter-bar" aria-label="Switch category">
+      <a class="filter-btn filter-home" href="#">&larr; Categories</a>
       <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn" data-filter="breakfast">🍳 Breakfast</button>
       <button class="filter-btn" data-filter="pasta">🍝 Pasta &amp; Noodles</button>
@@ -929,6 +1007,3 @@
   <script src="assets/js/filter.js"></script>
 </body>
 </html>
-</body>
-</html>
-l>

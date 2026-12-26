@@ -14,7 +14,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent
 PHOTOS = ROOT / 'assets/images/recipes'
 # Folder, widest side in pixels, WebP quality.
-SIZES = [('card', 640, 76), ('page', 1024, 80)]
+SIZES = [('tile', 360, 70), ('card', 640, 76), ('page', 1024, 80)]
 
 
 def ingredients(recipe):
